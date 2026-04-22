@@ -5,12 +5,15 @@ import HomeView from '../views/HomeView.vue'
 import { useSzeleromuStore } from '../stores/szeleromuStore'
 
 describe('Veszprém megye teszt', () => {
+
+  //kiindulópont, nem befolyásolják a tesztet egymást
   beforeEach(() => {
     setActivePinia(createPinia())
   })
 
   it('helyesen számolja Veszprém megye adatait (ID: 14)', async () => {
     const store = useSzeleromuStore()
+    //homeview betöltése
     const wrapper = mount(HomeView)
 
     // Tesztadatok betöltése
@@ -29,6 +32,7 @@ describe('Veszprém megye teszt', () => {
 
     // Megye kiválasztása
     store.kivalasztottMegyeId = 14
+    //változás esetén frissül
     await wrapper.vm.$nextTick()
 
     // Ellenőrzés

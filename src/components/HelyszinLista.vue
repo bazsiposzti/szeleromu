@@ -19,7 +19,7 @@ function toronyReszletek(toronyId) {
 
     <div v-else>
       <h3 class="h5 mb-3">Helyszínek és tornyok:</h3>
-
+      <!-- szűrthelyszineken végig iterálása -->
       <div
         v-for="hely in store.szurtHelyszinek"
         :key="hely.id"
@@ -29,7 +29,7 @@ function toronyReszletek(toronyId) {
         <div class="fw-semibold text-secondary mb-1 ps-1">
         {{ hely.nev }}
         </div>
-
+        <!-- Helyszínekhez kapcsolódó tornyok listája -->
         <ul class="list-group mb-1">
           <li
             v-for="torony in store.getHelyszinTornyok(hely.id)"
@@ -49,7 +49,6 @@ function toronyReszletek(toronyId) {
         </ul>
       </div>
 
-      <!-- összesített adatok  -->
       <div class="card bg-light border-info mt-4">
         <div class="card-body">
           <h4 class="card-title h6">Összesített adatok</h4>

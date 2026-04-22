@@ -9,6 +9,7 @@ export const useSzeleromuStore = defineStore('szeleromu', () => {
   const kivalasztottMegyeId = ref(null)
 
   // 2. feladat
+  //adott megyéhez tartozó helyszínek
   const szurtHelyszinek = computed(() => {
     if (!kivalasztottMegyeId.value) return []
     return helyszinek.value.filter(h => Number(h.megyeid) === Number(kivalasztottMegyeId.value))
@@ -18,7 +19,7 @@ export const useSzeleromuStore = defineStore('szeleromu', () => {
   const statisztika = computed(() => {
     let osszDarab = 0
     let osszTeljesitmeny = 0
-
+    //szűrthelyszínekhez tartozó tornyok
     szurtHelyszinek.value.forEach(hely => {
       const helyiTornyok = tornyok.value.filter(t => Number(t.helyszinid) === Number(hely.id))
       helyiTornyok.forEach(t => {
@@ -43,14 +44,20 @@ export const useSzeleromuStore = defineStore('szeleromu', () => {
 
   const kivalasztottTorony = computed(() => {
     if (!kivalasztottToronyId.value) return null
+    // Megkeressük a tornyot az ID alapján
     const torony = tornyok.value.find(t => Number(t.id) === Number(kivalasztottToronyId.value))
     if (!torony) return null
+    // A torony helyszinid-je alapján megkeressük a helyszínt
     const helyszin = helyszinek.value.find(h => Number(h.id) === Number(torony.helyszinid))
+    // A helyszín megyeid-je alapján megkeressük a megyét
     const megye = helyszin ? megyek.value.find(m => Number(m.id) === Number(helyszin.megyeid)) : null
+    // Visszaadjuk a torony összes eredeti adatát (...torony),
+    // plusz a helyszin és megye objektumokat egybecsomagolva
     return { ...torony, helyszin, megye }
   })
 
   function getHelyszinTornyok(helyszinId) {
+    //visszaadja egy adott helyszínhez tartozó összes tornyot.
     return tornyok.value.filter(t => Number(t.helyszinid) === Number(helyszinId))
   }
 

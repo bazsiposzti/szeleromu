@@ -10,7 +10,7 @@ import HelyszinLista from '@/components/HelyszinLista.vue';
     <h1 class="text-center mb-5 text-primary">Szélerőmű Park Kezelő</h1>
     
     <div class="row justify-content-center">
-      <div class="col-12 col-md-8 col-lg-6">
+      <div class="col-12 col-md-5 col-lg-3">
         
         <Megyevalaszto/>
         <HelyszinLista/>
